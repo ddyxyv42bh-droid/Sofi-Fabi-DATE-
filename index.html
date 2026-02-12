@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>💖 Be my Valentine? (No runs!)</title>
+  <!-- Preload & minimal critical CSS -->
+  <style>
+    /* VALENTINE THEME – compressed & performance optimized */
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI','Comic Sans MS',cursive,sans-serif}
+    body{background:linear-gradient(145deg,#ffb6c1 0,#ff9eb5 40%,#ffccd9 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow-x:hidden;padding:1rem}
+    /* single animated hearts layer (GPU accelerated) */
+    body::before{content:"❤️🧡💛💚💙💜🤍";position:absolute;inset:0;font-size:28px;opacity:.1;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-around;align-items:flex-start;pointer-events:none;animation:floatHearts 25s infinite linear;color:#ffecf0;z-index:0}
+    @keyframes floatHearts{0%{transform:translateY(0) rotate(0)}33%{transform:translateY(-20px) rotate(3deg)}66%{transform:translateY(15px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
+    .valentine-card{background:rgba(255,245,245,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:60px;border:3px solid #fff;box-shadow:0 20px 40px rgba(200,20,60,.2),0 0 0 6px #ffe2e9;max-width:750px;width:100%;padding:2rem 1.8rem;position:relative;z-index:30;text-align:center;animation:glow 4s infinite}
+    @keyframes glow{0%{box-shadow:0 20px 40px rgba(220,30,80,.2),0 0 0 6px #ffe2e9}50%{box-shadow:0 20px 50px rgba(255,70,120,.4),0 0 0 10px #ffe6f0}100%{box-shadow:0 20px 40px rgba(220,30,80,.2),0 0 0 6px #ffe2e9}}
+    h1{font-size:clamp(2.4rem,8vw,3.2rem);font-weight:900;color:#d62d62;text-shadow:3px 3px 0 #ffb6c1;letter-spacing:2px;margin-bottom:.2rem}
+    .cute-question{font-size:clamp(1.3rem,5vw,1.9rem);color:#b34167;background:rgba(255,220,240,.7);display:inline-block;padding:.3rem 1.5rem;border-radius:100px;margin:.5rem 0 1rem;font-weight:600;border:2px dashed #ff94a4;box-shadow:0 6px 0 #ffb8c5}
+    .balloon-bunch{display:flex;justify-content:center;align-items:flex-end;gap:15px;margin:15px 0;flex-wrap:wrap}
+    .balloon{width:50px;height:65px;background:radial-gradient(circle at 30% 30%,#ff8eae,#ff5d8f);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:3px solid #fff9fb;box-shadow:inset -4px -6px 0 rgba(0,0,0,.05);position:relative;animation:wobble 3.2s infinite alternate;transform-origin:bottom center}
+    .balloon::before{content:"🪢";position:absolute;bottom:-18px;left:18px;font-size:18px;transform:rotate(-15deg);color:#6b4226}
+    .balloon::after{content:"";position:absolute;width:2px;height:45px;background:linear-gradient(#a0522d,#d2691e);bottom:-55px;left:28px;z-index:-1}
+    .balloon.red{background:radial-gradient(circle at 30% 30%,#ff6e7f,#c4415c)}
+    .balloon.lavender{background:radial-gradient(circle at 30% 30%,#e0b0ff,#c87df2)}
+    @keyframes wobble{0%{transform:rotate(-3deg) translateY(0)}100%{transform:rotate(5deg) translateY(-10px)}}
+    .button-panel{display:flex;justify-content:center;align-items:center;gap:clamp(1.5rem,5vw,3rem);margin:1.8rem 0 1rem;position:relative;z-index:100;flex-wrap:wrap}
+    .btn-yes{background:radial-gradient(circle at 30% 30%,#ff4d6d,#c9184a);border:none;padding:1rem 2.2rem;border-radius:200px;font-size:clamp(1.8rem,6vw,2.2rem);font-weight:bold;color:#fff;border:4px solid #fff0f3;border-bottom:10px solid #a4133c;text-shadow:2px 2px 0 #4a0c1c;box-shadow:0 10px 0 #800f2f;letter-spacing:4px;cursor:pointer;display:flex;gap:8px;transform:scale(1.05);transition:.1s ease;will-change:transform}
+    .btn-yes:active{transform:scale(.98);border-bottom-width:6px}
+    .btn-yes:hover{transform:scale(1.12);background:#ff5d7a}
+    /* NO button – 100% unclickable, moves fast, GPU layers */
+    .btn-no{position:relative;background:#4a4e6b;border:3px solid #b8b8b8;padding:.9rem 2rem;border-radius:100px;font-size:clamp(1.6rem,5vw,2rem);font-weight:bold;color:#ececec;text-shadow:2px 2px 0 #1e1e2a;border-bottom:8px solid #2c2c3a;box-shadow:0 7px 0 #1a1a24;letter-spacing:3px;pointer-events:none !important;user-select:none;display:inline-block;transform:translate(0,0);will-change:transform;backface-visibility:hidden;transition:transform .18s cubic-bezier(.2,1.2,.8,1)}
+    .message-pop{font-size:1.7rem;font-weight:bold;color:#bb2758;background:#ffe9f0d0;padding:.7rem;border-radius:50px;border:3px dotted #ff6f91;margin-top:20px}
+    .hidden-message{display:none}
+    .show-message{display:block;animation:pop .5s}
+    @keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+    footer{margin-top:20px;color:#a13e5c;font-size:1rem;font-style:italic}
+    /* bg balloons – fixed positions, minimal dom */
+    .bg-balloon{position:absolute;z-index:10;pointer-events:none}
+    @media (max-width:480px){.valentine-card{padding:1.5rem 1rem}.btn-yes{padding:.8rem 1.5rem}.btn-no{padding:.7rem 1.5rem}}
+  </style>
+</head>
+<body>
+  <!-- background balloons – lightweight inline elements (no extra div nesting) -->
+  <div class="bg-balloon" style="top:5%;left:2%;"><div class="balloon" style="background:#ffafc7;animation-delay:.2s;"></div></div>
+  <div class="bg-balloon" style="bottom:8%;right:3%;"><div class="balloon red" style="animation-delay:.8s;"></div></div>
+  <div class="bg-balloon" style="top:15%;right:6%;"><div class="balloon lavender" style="animation-delay:1.3s;"></div></div>
+  <div class="bg-balloon" style="bottom:20%;left:5%;"><div class="balloon" style="background:#ffb3c6;"></div></div>
+  <div class="bg-balloon" style="top:40%;left:12%;"><div class="balloon" style="background:#ffc8a2;width:45px;height:60px;"></div></div>
+
+  <!-- MAIN CARD – optimized DOM -->
+  <div class="valentine-card">
+    <h1>💘 Be mine? 💘</h1>
+    <div class="cute-question">You + Me = 💕</div>
+
+    <!-- balloon bunch (fast rendering, no extra wrappers) -->
+    <div class="balloon-bunch">
+      <div class="balloon" style="background:#ffa5b0;"></div>
+      <div class="balloon red"></div>
+      <div class="balloon" style="background:#ffb3c6;"></div>
+      <div class="balloon lavender"></div>
+      <div class="balloon" style="background:#ffccaa;"></div>
+    </div>
+
+    <!-- BUTTON ZONE – NO button moves, NEVER clickable -->
+    <div class="button-panel" id="buttonPanel">
+      <button class="btn-yes" id="yesBtn" aria-label="Say yes!">💖 YES</button>
+      <button class="btn-no" id="noBtn" aria-label="This button cannot be clicked" tabindex="-1">🚫 NO</button>
+    </div>
+
+    <!-- Love message (hidden initially) -->
+    <div id="loveMessage" class="message-pop hidden-message">
+      💞 YAY! You made my Valentine! 💞 <br> 🎈❤️💌
+    </div>
+    <footer>💋 click YES – NO is shy & runs!</footer>
+  </div>
+
+  <!-- optimized script: zero framerate drops, touch + mouse hybrid, small footprint -->
+  <script>
+    (function(){
+      "use strict";
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      const loveMsg = document.getElementById('loveMessage');
+      const panel = document.getElementById('buttonPanel');
+
+      // ensure NO button is never clickable (redundant with CSS pointer-events)
+      noBtn.style.pointerEvents = 'none';
+      
+      // transform state (single source of truth)
+      let currentX = 0, currentY = 0;
+      
+      // limits cache – updated on move & resize
+      const limits = { left: -80, right: 80, up: -50, down: 50 };
+      
+      // faster than getBoundingClientRect on every frame? we recalc only when needed.
+      function updateLimits() {
+        const panelW = panel.offsetWidth;
+        const panelH = panel.offsetHeight;
+        const noW = noBtn.offsetWidth;
+        const noH = noBtn.offsetHeight;
+        // get relative position inside panel (based on current translate)
+        const rect = noBtn.getBoundingClientRect();
+        const pRect = panel.getBoundingClientRect();
+        const relX = rect.left - pRect.left;
+        const relY = rect.top - pRect.top;
+        
+        limits.left = -relX + 5;
+        limits.right = panelW - (relX + noW) - 5;
+        limits.up = -relY + 5;
+        limits.down = panelH - (relY + noH) - 5;
+      }
+
+      // clamp and apply transform (no layout thrashing)
+      function applyTransform(x, y) {
+        x = Math.max(limits.left, Math.min(limits.right, x));
+        y = Math.max(limits.up, Math.min(limits.down, y));
+        if (Math.abs(x - currentX) > 0.1 || Math.abs(y - currentY) > 0.1) {
+          currentX = x; currentY = y;
+          noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+      }
+
+      // move away from cursor (fast, with random jump)
+      function evadeCursor(e) {
+        let clientX, clientY;
+        if (e.touches) {
+          clientX = e.touches[0].clientX;
+          clientY = e.touches[0].clientY;
+        } else {
+          clientX = e.clientX;
+          clientY = e.clientY;
+        }
+
+        // update limits based on current layout
+        updateLimits();
+        
+        const noRect = noBtn.getBoundingClientRect();
+        const noCenterX = noRect.left + noRect.width/2;
+        const noCenterY = noRect.top + noRect.height/2;
+        
+        const deltaX = noCenterX - clientX;
+        const deltaY = noCenterY - clientY;
+        const dist = Math.hypot(deltaX, deltaY);
+        
+        let moveX = 0, moveY = 0;
+        if (dist < 220) {
+          const force = (220 - dist) * 0.45;
+          if (Math.abs(deltaX) > 1) moveX = (deltaX / Math.abs(deltaX)) * Math.min(force, 70);
+          if (Math.abs(deltaY) > 1) moveY = (deltaY / Math.abs(deltaY)) * Math.min(force, 50);
+        }
+        
+        // random wiggle – makes it unpredictable
+        moveX += (Math.random() * 24 - 12);
+        moveY += (Math.random() * 24 - 12);
+        
+        applyTransform(currentX + moveX, currentY + moveY);
+      }
+
+      // throttled mousemove (requestAnimationFrame for smoothness)
+      let rafId = null;
+      function onMove(e) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          evadeCursor(e);
+          rafId = null;
+        });
+      }
+
+      // resize: clamp position within new limits
+      function onResize() {
+        updateLimits();
+        applyTransform(currentX, currentY);
+      }
+
+      // attach listeners (passive where possible)
+      document.addEventListener('mousemove', onMove, { passive: true });
+      document.addEventListener('touchmove', onMove, { passive: false }); // mobile
+      window.addEventListener('resize', onResize, { passive: true });
+
+      // YES button: show message, happy feedback
+      yesBtn.addEventListener('click', function() {
+        loveMsg.classList.remove('hidden-message');
+        loveMsg.classList.add('show-message');
+        yesBtn.style.transform = 'scale(1.2)';
+        setTimeout(() => yesBtn.style.transform = 'scale(1.05)', 150);
+      });
+
+      // initialize position & limits after small delay (ensuring layout)
+      window.addEventListener('load', function() {
+        setTimeout(() => {
+          updateLimits();
+          applyTransform(0, 0);
+        }, 20);
+      });
+
+      // guarantee unclickable even with JS off? we have inline style, but double-check
+      noBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }, true);
+      
+      // periodic "idle dodge" — makes it move slightly even if mouse still (extra fun)
+      let idleTimer;
+      function idleJitter() {
+        if (!document.hidden) {
+          updateLimits();
+          let jitterX = (Math.random() * 20 - 10);
+          let jitterY = (Math.random() * 20 - 10);
+          applyTransform(currentX + jitterX, currentY + jitterY);
+        }
+        idleTimer = setTimeout(idleJitter, 600 + Math.random() * 500);
+      }
+      idleJitter();
+      
+      // clean up timer (optional but good)
+      window.addEventListener('beforeunload', function() { clearTimeout(idleTimer); });
+    })();
+  </script>
+
+  <!-- tiny floating hearts – pure CSS, zero JS, adds to theme -->
+  <div style="position:absolute; top:12%; left:8%; font-size:30px; opacity:0.2; animation:floatHearts 8s infinite;">💖</div>
+  <div style="position:absolute; bottom:18%; right:5%; font-size:36px; opacity:0.2; animation:floatHearts 12s reverse infinite;">💗</div>
+  <div style="position:absolute; top:70%; left:18%; font-size:24px; opacity:0.25; animation:wobble 7s infinite;">💕</div>
+</body>
+</html>
